@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NOVA | Personal AI Agent</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="background"></div>
+
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="logo">
+                N
+            </div>
+
+            <div>
+
+                <h2>NOVA</h2>
+
+                <span>
+                    PERSONAL AI AGENT
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="new-chat"
+            onclick="clearChat()"
+        >
+
+            ✦ New Conversation
+
+        </button>
+
+
+        <div class="nav">
+
+            <button
+                class="nav-item active"
+                onclick="showSection('chat')"
+            >
+                <span>💬</span>
+                AI Chat
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('tasks')"
+            >
+                <span>✓</span>
+                Tasks
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('notes')"
+            >
+                <span>✎</span>
+                Notes
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('memory')"
+            >
+                <span>🧠</span>
+                Memory
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="showSection('agent')"
+            >
+                <span>⚡</span>
+                Agent Mode
+            </button>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <div class="status-dot"></div>
+
+            <div>
+
+                <strong>
+                    SYSTEM ONLINE
+                </strong>
+
+                <p>
+                    Nemotron 3 Ultra
+                </p>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+
+        <!-- CHAT -->
+
+        <section
+            class="section active"
+            id="chat"
+        >
+
+            <header class="topbar">
+
+                <div>
+
+                    <span class="eyebrow">
+                        AI INTELLIGENCE SYSTEM
+                    </span>
+
+                    <h1>
+                        Good day. I'm NOVA.
+                    </h1>
+
+                </div>
+
+
+                <div class="model">
+
+                    <span></span>
+
+                    NEMOTRON 3 ULTRA
+
+                </div>
+
+            </header>
+
+
+            <div
+                class="messages"
+                id="messages"
+            >
+
+                <div
+                    class="welcome"
+                    id="welcome"
+                >
+
+                    <div class="nova-orb">
+
+                        <div class="orb-inner">
+                            N
+                        </div>
+
+                    </div>
+
+
+                    <h1>
+                        What can we accomplish today?
+                    </h1>
+
+
+                    <p>
+
+                        I can help you think, create, plan,
+                        code, learn and organize your work.
+
+                    </p>
+
+
+                    <div class="suggestions">
+
+                        <button
+                            onclick="useSuggestion('Help me plan my day')"
+                        >
+                            ☀ Plan my day
+                        </button>
+
+
+                        <button
+                            onclick="useSuggestion('Help me create a new coding project')"
+                        >
+                            💻 Start a project
+                        </button>
+
+
+                        <button
+                            onclick="useSuggestion('Explain a difficult topic in a simple way')"
+                        >
+                            🧠 Teach me
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="composer-area">
+
+                <div class="composer">
+
+                    <button
+                        class="voice-btn"
+                        onclick="startVoice()"
+                        title="Voice input"
+                    >
+                        🎤
+                    </button>
+
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Ask NOVA anything..."
+                        rows="1"
+                    ></textarea>
+
+
+                    <button
+                        class="send-btn"
+                        onclick="sendMessage()"
+                    >
+                        ➤
+                    </button>
+
+                </div>
+
+
+                <div class="composer-info">
+
+                    <span>
+                        NOVA can make mistakes. Verify important information.
+                    </span>
+
+                    <span>
+                        Voice enabled
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TASKS -->
+
+        <section
+            class="section"
+            id="tasks"
+        >
+
+            <div class="page-header">
+
+                <span class="eyebrow">
+                    PRODUCTIVITY
+                </span>
+
+                <h1>
+                    Mission Control
+                </h1>
+
+                <p>
+                    Manage what needs your attention.
+                </p>
+
+            </div>
+
+
+            <div class="add-box">
+
+                <input
+                    id="taskInput"
+                    placeholder="Add a new task..."
+                >
+
+                <button
+                    onclick="addTask()"
+                >
+                    Add Task
+                </button>
+
+            </div>
+
+
+            <div
+                class="item-list"
+                id="taskList"
+            ></div>
+
+        </section>
+
+
+
+        <!-- NOTES -->
+
+        <section
+            class="section"
+            id="notes"
+        >
+
+            <div class="page-header">
+
+                <span class="eyebrow">
+                    KNOWLEDGE
+                </span>
+
+                <h1>
+                    Notes
+                </h1>
+
+                <p>
+                    Capture important ideas.
+                </p>
+
+            </div>
+
+
+            <div class="add-box">
+
+                <input
+                    id="noteInput"
+                    placeholder="Write a quick note..."
+                >
+
+                <button
+                    onclick="addNote()"
+                >
+                    Save Note
+                </button>
+
+            </div>
+
+
+            <div
+                class="item-list"
+                id="noteList"
+            ></div>
+
+        </section>
+
+
+
+        <!-- MEMORY -->
+
+        <section
+            class="section"
+            id="memory"
+        >
+
+            <div class="page-header">
+
+                <span class="eyebrow">
+                    LONG-TERM CONTEXT
+                </span>
+
+                <h1>
+                    NOVA Memory
+                </h1>
+
+                <p>
+                    Save information you want NOVA to remember.
+                </p>
+
+            </div>
+
+
+            <div class="add-box">
+
+                <input
+                    id="memoryInput"
+                    placeholder="Example: I am working on a Python AI project"
+                >
+
+                <button
+                    onclick="addMemory()"
+                >
+                    Remember
+                </button>
+
+            </div>
+
+
+            <div
+                class="item-list"
+                id="memoryList"
+            ></div>
+
+        </section>
+
+
+
+        <!-- AGENT MODE -->
+
+        <section
+            class="section"
+            id="agent"
+        >
+
+            <div class="page-header">
+
+                <span class="eyebrow">
+                    ADVANCED OPERATIONS
+                </span>
+
+                <h1>
+                    Agent Mode
+                </h1>
+
+                <p>
+                    Give NOVA a complex goal and let it help plan the work.
+                </p>
+
+            </div>
+
+
+            <div class="agent-card">
+
+                <div class="agent-icon">
+                    ⚡
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Autonomous Thinking
+                    </h2>
+
+                    <p>
+                        NOVA can break complex problems into
+                        smaller logical steps and guide you
+                        through them.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="agent-prompt">
+
+                <textarea
+                    id="agentInput"
+                    placeholder="Example: Help me plan and build a complete AI voice assistant..."
+                ></textarea>
+
+
+                <button
+                    onclick="runAgent()"
+                >
+                    Start Agent
+                </button>
+
+            </div>
+
+
+            <div
+                class="agent-output"
+                id="agentOutput"
+            >
+
+                Waiting for a mission...
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+</body>
+
+</html>
