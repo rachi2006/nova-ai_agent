@@ -82,23 +82,26 @@ NOVA-AI-Personal-Agent/
 ├── app.py
 ├── requirements.txt
 └── README.md
+```
+
 ⚙️ Installation
 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/NOVA-AI-Personal-Agent.git
+```git clone https://github.com/YOUR_USERNAME/NOVA-AI-Personal-Agent.git```
 2. Move into the project folder
-cd NOVA-AI-Personal-Agent
+```cd NOVA-AI-Personal-Agent```
 3. Create a virtual environment
-python -m venv venv
+```python -m venv venv```
 4. Activate the virtual environment
 Windows
-venv\Scripts\activate
+```venv\Scripts\activate```
 5. Install dependencies
-pip install -r requirements.txt
+```pip install -r requirements.txt```
 🔑 Environment Setup
 
 Create a .env file in the root folder:
-
+```
 NVIDIA_API_KEY=your_nvidia_api_key_here
+```
 
 Add your own API key before running the application.
 
@@ -106,8 +109,8 @@ Add your own API key before running the application.
 
 Start the application using:
 
-python app.py
-
+```python app.py
+```
 Then open your browser and visit:
 
 http://127.0.0.1:5000
