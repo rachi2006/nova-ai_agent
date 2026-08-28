@@ -109,8 +109,8 @@ Add your own API key before running the application.
 
 Start the application using:
 
-```python app.py
-```
+```python app.py```
+
 Then open your browser and visit:
 
 http://127.0.0.1:5000
