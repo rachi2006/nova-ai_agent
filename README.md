@@ -113,7 +113,7 @@ Start the application using:
 
 Then open your browser and visit:
 
-http://127.0.0.1:5000
+```http://127.0.0.1:5000```
 🎯 Future Improvements
 
 NOVA is planned to become a more advanced AI agent with features such as:
