@@ -120,17 +120,17 @@ Then open your browser and visit:
 
 NOVA is planned to become a more advanced AI agent with features such as:
 
-🎙️ Voice interaction.
-🔊 Text-to-speech
-🧠 Advanced long-term memory
-📅 Calendar integration
-📧 Email integration
-🔔 Smart reminders
-🔍 Web search capabilities
-📊 Personal productivity analytics
-🤖 Autonomous AI agent workflows
-🔐 User authentication
-☁️ Cloud database integration
+-🎙️ Voice interaction
+-🔊 Text-to-speech
+-🧠 Advanced long-term memory
+-📅 Calendar integration
+-📧 Email integration
+-🔔 Smart reminders
+-🔍 Web search capabilities
+-📊 Personal productivity analytics
+-🤖 Autonomous AI agent workflows
+-🔐 User authentication
+-☁️ Cloud database integration
 
 ---
 👨‍💻 Developer
