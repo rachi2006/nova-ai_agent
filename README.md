@@ -120,7 +120,7 @@ Then open your browser and visit:
 
 NOVA is planned to become a more advanced AI agent with features such as:
 
-🎙️ Voice interaction
+🎙️ Voice interaction.
 🔊 Text-to-speech
 🧠 Advanced long-term memory
 📅 Calendar integration
